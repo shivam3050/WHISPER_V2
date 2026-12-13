@@ -27,7 +27,7 @@ Stage III: Direct Speech-to-SQL (The Breakthrough)
 	• Synthetic Audio Dataset: Used gTTS to convert 548+ text commands into 16kHz audio files paired directly with SQL queries.
 	• Attention-Only LoRA (r=32, alpha=64): Trained only the attention layers (q_proj, v_proj, k_proj, out_proj) so Whisper kept its audio understanding while learning SQL syntax.
 	• Custom Label Masking: Built a custom DataCollator with -100 padding so the <|endoftext|> token wasn't masked out—fixing infinite output loops.
-  • Limitation Dataset: Currently using gTTS audio data so performance may reduce on real speech, but for this i will fine tune this model on some similiar to real speeches in future.
+• Current Limitation & Future Work: The model is currently trained on synthetic gTTS audio, so accuracy may drop on real human speech with background noise or varied accents. In the next phase, the model will be fine-tuned on natural, real-world speech datasets to improve robustness.
 
 2. Database Schema (files)
 
@@ -59,16 +59,10 @@ last_modified
 • Audio: librosa, gTTS, scipy, numpy
 • Hardware: Google Colab (T4 GPU)
 
-
-
-
-
-
-
 👨‍💻 About the Author
 
 Shivam Kumar (NITP) — AI/ML Researcher & Full-Stack Developer
 Passionate about building efficient, edge-ready machine learning systems from the ground up. Rather than relying on heavy, off-the-shelf APIs, my work focuses on shrinking multimodal pipelines, understanding signal-level audio processing, and fine-tuning compact models (Whisper, SLMs) that can run fast and offline on real-world hardware.
 • Focus Areas: Speech-to-SQL, Edge AI, Parameter-Efficient Fine-Tuning (LoRA), Digital Signal Processing
 • GitHub: github.com/shivam3050
-• LinkedIn: www.linkedin.com/in/shivam-kumar-4b938224a
+• LinkedIn: linkedin.com/in/shivam-kumar-4b938224a
